@@ -1,6 +1,9 @@
 package numtowords
 
-import "fmt"
+import (
+	"fmt"
+	"math"
+)
 
 // MaxNum is the largest number that can be converted to words.
 const MaxNum = 999
@@ -52,8 +55,7 @@ func Convert(number int) (string, error) {
 		"ninety",
 	}
 	result := ""
-	n := Abs(number)
-	//or can use number = int(math.Abs(float64(number)))
+	n := int(math.Abs(float64(number)))
 
 	if n > 99 {
 		hundredsPlace := n / 100
