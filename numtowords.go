@@ -53,6 +53,7 @@ func Convert(number int) (string, error) {
 	}
 	result := ""
 	n := Abs(number)
+	//or can use number = int(math.Abs(float64(number)))
 
 	if n > 99 {
 		hundredsPlace := n / 100
