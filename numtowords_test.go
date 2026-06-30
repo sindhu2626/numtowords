@@ -13,7 +13,7 @@ func TestInvalidNum(t *testing.T) {
 		t.Fail()
 	}
 
-	_, err = numtowords.Convert(-1)
+	_, err = numtowords.Convert(numtowords.MinNum - 1)
 	if err == nil {
 		t.Log("expected error")
 		t.Fail()
@@ -115,6 +115,29 @@ func TestHundreds(t *testing.T) {
 		}
 		if result != v {
 			t.Log("result did not match")
+			t.Fail()
+		}
+	}
+}
+
+func TestNegativeNumbers(t *testing.T) {
+	testcases := map[int]string{
+		-23:  "minus twenty three",
+		-100: "minus one hundred",
+		-999: "minus nine hundred and ninety nine",
+		-566: "minus five hundred and sixty six",
+		489:  "four hundred and eighty nine",
+		999:  "nine hundred and ninety nine",
+	}
+
+	for i, v := range testcases {
+		result, err := numtowords.Convert(i)
+		if err != nil {
+			t.Logf("expected no error for %d, got error", i)
+			t.Fail()
+		}
+		if result != v {
+			t.Logf("expected '%s' for %d, got '%s'", v, i, result)
 			t.Fail()
 		}
 	}
